@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffe9e5">
+<meta name="description" content="Play Symptom Dash, a fun menopause-themed arcade game from MenoHello.">
+<title>Symptom Dash | MenoHello</title>
+<link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+<main id="mhg-root">
+  <header class="hud" aria-live="polite">
+    <div class="hud-row"><span id="lives"></span><button id="pause" class="pause">Pause</button></div>
+    <div class="hud-row sub"><span id="level">Level 1/5</span><span id="score">0 pts</span></div>
+  </header>
+  <p id="message" class="message" aria-live="polite"></p>
+  <section class="stage" aria-label="Symptom Dash game board">
+    <canvas id="board" width="360" height="440" aria-label="Move your character across the symptom lanes to reach the finish."></canvas>
+    <div id="overlay" class="overlay" aria-live="polite"></div>
+  </section>
+  <nav class="dpad" aria-label="Movement controls">
+    <span></span><button data-move="u" aria-label="Move up">▲</button><span></span>
+    <button data-move="l" aria-label="Move left">◀</button>
+    <button data-move="d" aria-label="Move down">▼</button>
+    <button data-move="r" aria-label="Move right">▶</button>
+  </nav>
+  <p class="disclaimer">Just for fun. Not medical advice.</p>
+</main>
+<script src="./js/config.js"></script>
+<script src="./js/game.js"></script>
+</body>
+</html>
