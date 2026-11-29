@@ -3,7 +3,7 @@
 const C=window.SYMPTOM_DASH,BASE="https://www.menohello.com",W=360,H=440,T=40,MED=5,START=10,SW=104,SH=32,ROWS=[1,2,3,4,6,7,8,9],EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',TF="Arial,sans-serif";
 const $=id=>document.getElementById(id),cv=$("board"),ctx=cv.getContext("2d"),ov=$("overlay"),msg=$("message"),dpad=document.querySelector(".dpad");
 const root=$("mhg-root");let heightRAF=0;
-function reportHeight(){cancelAnimationFrame(heightRAF);heightRAF=requestAnimationFrame(()=>{let h=Math.ceil(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));if(parent!==window)parent.postMessage({type:"menohello-resize",height:h},"*")})}
+function reportHeight(){cancelAnimationFrame(heightRAF);heightRAF=requestAnimationFrame(()=>requestAnimationFrame(()=>{let nodes=[root,document.body,document.documentElement],bottom=0;nodes.forEach(el=>{let r=el.getBoundingClientRect();bottom=Math.max(bottom,r.bottom+window.scrollY,el.scrollHeight,el.offsetHeight)});let h=Math.ceil(bottom+20);if(parent!==window)parent.postMessage({type:"menohello-resize",height:h},"*")}))}
 let scale=1,sprites={},state="title",level=1,score=0,lives=3,avatar="🤯",relaxed=false,lanes=[],powers=[],player={},hits={},got={},highest=START,time=0,moveCD=0,shield=0,slow=0,freeze=0,invuln=0,flash=0,pop=0,hotCD=0,best=readBest(),last=0,dirty=true,msgTimer,soundOn=get(C.soundKey,"0")==="1",audioCtx=null;
 function get(k,d=""){try{return localStorage.getItem(k)||d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -72,5 +72,5 @@ ov.addEventListener("click",e=>{let a=e.target.closest("[data-action]"),l=e.targ
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});window.addEventListener("blur",pause);
 avatar=get(C.avatarKey,avatar);if(!C.avatars.some(a=>a[0]===avatar))avatar="🤯";
 if("ResizeObserver"in window)new ResizeObserver(resize).observe(cv);else window.addEventListener("resize",resize);
-setup();resize();title();reportHeight();if("ResizeObserver"in window){new ResizeObserver(reportHeight).observe(root)}else window.addEventListener("resize",reportHeight);window.addEventListener("load",reportHeight);window.addEventListener("resize",reportHeight);requestAnimationFrame(frame);
+setup();resize();title();reportHeight();if("ResizeObserver"in window){let heightObserver=new ResizeObserver(reportHeight);[root,document.body,$("overlay"),$(".game-card"),$(".dpad")].forEach(el=>{if(el)heightObserver.observe(el)})}if("MutationObserver"in window){new MutationObserver(reportHeight).observe(root,{childList:true,subtree:true,attributes:true,characterData:true})}window.addEventListener("load",reportHeight);window.addEventListener("resize",reportHeight);window.addEventListener("orientationchange",reportHeight);requestAnimationFrame(frame);
 })();
