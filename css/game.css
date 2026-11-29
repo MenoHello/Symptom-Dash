@@ -55,3 +55,13 @@ body{padding:10px}button{font:inherit;cursor:pointer}
 .destination-card .resource .resource-cta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:0;border-top:0;color:var(--berry);font-size:16px;font-weight:800;line-height:1.35}
 .destination-card .resource-cta b{flex:0 0 auto;font-size:23px}
 .destination-card .resource:hover .resource-cta,.destination-card .resource:focus-visible .resource-cta{text-decoration:underline;text-underline-offset:3px}
+
+/* Cleaner completion screens: copy above, link-only destination box. */
+.arrival-copy{max-width:470px;margin:-5px 0 1px!important;color:#66565b;font-size:14px!important;line-height:1.65!important;text-align:center}
+.destination-card{padding:8px 16px;background:#fff0f2}
+.destination-card .resource{padding:11px 3px;border:0;background:transparent}
+.destination-card .resource-copy{display:none}
+.destination-card .resource .resource-cta{justify-content:flex-start;gap:7px;margin:0;padding:5px 0;border:0;font-size:16px}
+.destination-card .resource-cta b{font-size:20px}
+.best-new{margin:0;padding:0;border:0;border-radius:0;background:none;color:#a87516;font-size:16px;font-weight:800;box-shadow:none;text-align:center}
+.overlay .kit-heading{text-align:center!important}
