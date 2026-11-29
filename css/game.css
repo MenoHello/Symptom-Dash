@@ -45,3 +45,13 @@ body{padding:10px}button{font:inherit;cursor:pointer}
 /* Match the survival-kit treatment for the final symptom recap. */
 .kit-heading{margin:18px 0 10px!important;text-align:center!important}
 .trouble-item{background:#fff}
+
+/* Arrival screens: destination-first copy and uncluttered resource links. */
+.arrival-title{max-width:100%;margin:-3px 0 0!important;color:var(--berry);font-size:19px!important;font-weight:800;line-height:1.35!important;text-align:center}
+.destination-card .destination-congrats{margin-bottom:5px;color:var(--berry);font-size:16px;font-weight:800;line-height:1.45}
+.destination-card>p:not(.destination-congrats){margin-bottom:13px}
+.destination-card .resource{padding:13px 3px}
+.destination-card .resource-copy{display:block;color:#66565b;font-size:13px;line-height:1.55}
+.destination-card .resource .resource-cta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:0;border-top:0;color:var(--berry);font-size:16px;font-weight:800;line-height:1.35}
+.destination-card .resource-cta b{flex:0 0 auto;font-size:23px}
+.destination-card .resource:hover .resource-cta,.destination-card .resource:focus-visible .resource-cta{text-decoration:underline;text-underline-offset:3px}
