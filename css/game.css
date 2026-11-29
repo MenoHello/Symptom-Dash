@@ -68,3 +68,6 @@ body{padding:10px}button{font:inherit;cursor:pointer}
 
 /* Remove the leftover divider above the arrival-page link. */
 .destination-card .resource:first-child{border-top:0}
+
+/* Arrival link box: remove the faint horizontal rule at its top edge. */
+.destination-card{border-top:0}
