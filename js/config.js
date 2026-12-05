@@ -1,6 +1,6 @@
 /* EDITABLE GAME CONTENT — most routine changes belong here. */
 window.SYMPTOM_DASH = {
-  gameUrl:"https://menohello.github.io/Symptom-Dash/",
+  gameUrl:"https://www.menohello.com/symptom-dash/",
   utm:"utm_source=menohello-game&utm_medium=game&utm_campaign=symptom-dash",
   bestKey:"mhg-symptom-dash-best-v1",avatarKey:"mhg-symptom-dash-avatar-v1",soundKey:"mhg-symptom-dash-sound-v1",
   avatars:[["🦜","Parrot"],["🍓","Strawberry"],["🦥","Sloth"],["🧘","Zen"],["🤯","Brain Fog"],["🦋","Butterfly"],["🦄","Unicorn"],["🥵","Hot Flash"],["😮","Shocking"],["🧿","Eye"],["🍑","Peach"],["🌄","Sunset"],["🍷","Wine"],["🌸","Blossom"]],
